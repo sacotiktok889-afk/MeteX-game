@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeteX</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ═══ LOGIN ═══ -->
+<div id="login-screen">
+  <div class="login-stars"></div>
+  <div class="login-box">
+
+    <!-- Token address — very top -->
+    <div id="ca-top" title="Click to copy contract address">
+      <span class="ca-top-label">CONTRACT ADDRESS</span>
+      <span id="ca-top-addr">coming soon...</span>
+      <span id="ca-top-copy">⎘</span>
+    </div>
+
+    <!-- Avatar + MeteX text -->
+    <div class="creator-bar">
+      <img src="avatar.jpg" class="creator-avatar" alt="MeteX" />
+      <span class="creator-name">MeteX</span>
+    </div>
+
+    <!-- Prizes -->
+    <div class="compete-label">⚡ COMPETE FOR REWARDS ⚡</div>
+    <div class="prizes-block">
+      <div class="prize-row gold">🥇 1st Place — 10,000,000 MTX</div>
+      <div class="prize-row silver">🥈 2nd Place — 5,000,000 MTX</div>
+      <div class="prize-row bronze">🥉 3rd Place — 3,000,000 MTX</div>
+      <div class="prize-row rest">+ rewards for 4th–10th place</div>
+    </div>
+
+    <!-- Inputs -->
+    <input type="text" id="nickname" placeholder="Enter nickname" maxlength="16" autocomplete="off" />
+    <div class="wallet-row">
+      <input type="text" id="wallet" placeholder="Wallet address" autocomplete="off" />
+      <button id="phantom-btn">👻 Connect</button>
+    </div>
+    <button id="play-btn">PLAY</button>
+    <div class="login-hint">Round: 30 min · Break: 30 min · Top 10 win MTX tokens</div>
+  </div>
+
+  <!-- X logo — very bottom of page -->
+  <a id="x-bottom" href="https://x.com/ksaco2085" target="_blank" title="Follow on X">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.623 5.905-5.623zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- ═══ GAME ═══ -->
+<div id="game-screen" style="display:none;">
+
+  <!-- LEFT SIDEBAR -->
+  <div id="sidebar">
+
+    <!-- Timer + Season -->
+    <div class="sb-section sb-timer-section">
+      <div id="sb-season-badge">ROUND <span id="season-num">1</span></div>
+      <div id="sb-timer">60:00</div>
+      <div id="sb-timer-label">TIME REMAINING</div>
+    </div>
+
+    <!-- MY RANK (below timer) -->
+    <div class="sb-section sb-rank-section">
+      <div class="sb-title">YOUR RANK</div>
+      <div id="sb-my-rank">#—</div>
+      <div id="sb-my-nick"></div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="sb-section sb-lb-section">
+      <div class="sb-title">LEADERBOARD</div>
+      <div id="lb-list"></div>
+    </div>
+
+    <!-- Coins (big) -->
+    <div class="sb-section sb-coins-section">
+      <div class="sb-title">YOUR COINS</div>
+      <div id="sb-my-coins">0</div>
+    </div>
+
+    <!-- Pickaxe info -->
+    <div class="sb-section sb-pick-section">
+      <div class="sb-title">PICKAXE</div>
+      <div id="sb-pick-row">
+        <div id="sb-pick-icon">⛏</div>
+        <div id="sb-pick-info-wrap">
+          <div id="sb-pick-name">Broken Pickaxe</div>
+          <div id="sb-pick-power">+1 coins / hit</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upgrade — very bottom -->
+    <div class="sb-upgrade-wrap">
+      <button id="upgrade-btn">UPGRADE — <span id="upgrade-cost">50</span> coins</button>
+    </div>
+
+  </div>
+
+  <!-- Floating ? help button -->
+  <button id="help-btn">?</button>
+
+  <!-- CANVAS -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- BONUS POPUP -->
+  <div id="bonus-popup"></div>
+
+  <!-- HELP MODAL -->
+  <div id="help-overlay" style="display:none;">
+    <div id="help-modal">
+      <button id="help-close">✕</button>
+      <h2>HOW TO PLAY</h2>
+      <ul>
+        <li>Click on <b>asteroids</b> to mine coins.</li>
+        <li>Upgrade your <b>pickaxe</b> up to Lv.10 Meteor Pickaxe.</li>
+        <li>Catch the <b>Golden Meteor ☄️</b> for ×8 coins + bonus.</li>
+        <li>Catch the <b>Diamond 💎</b> for ×20 coins + massive bonus.</li>
+        <li>Grab <b>SpaceX drops 📦</b> from the MeteX rocket.</li>
+        <li>Season lasts <b>1 hour</b>, then 1-hour break.</li>
+        <li>Top 10 miners win real <b>MTX token prizes!</b></li>
+      </ul>
+      <h2 style="margin-top:20px;">PRIZE TABLE</h2>
+      <table id="prize-table">
+        <thead><tr><th>RANK</th><th>PRIZE</th></tr></thead>
+        <tbody>
+          <tr class="pt-1"><td>🥇 1st</td><td>10,000,000 MTX</td></tr>
+          <tr class="pt-2"><td>🥈 2nd</td><td>5,000,000 MTX</td></tr>
+          <tr class="pt-3"><td>🥉 3rd</td><td>3,000,000 MTX</td></tr>
+          <tr><td>4th</td><td>2,000,000 MTX</td></tr>
+          <tr><td>5th</td><td>1,500,000 MTX</td></tr>
+          <tr><td>6th</td><td>1,000,000 MTX</td></tr>
+          <tr><td>7th</td><td>750,000 MTX</td></tr>
+          <tr><td>8th</td><td>500,000 MTX</td></tr>
+          <tr><td>9th</td><td>300,000 MTX</td></tr>
+          <tr><td>10th</td><td>200,000 MTX</td></tr>
+        </tbody>
+      </table>
+      <p class="help-note">Prizes sent to wallet address entered at login.</p>
+    </div>
+  </div>
+
+  <!-- SEASON END -->
+  <div id="season-end-overlay" style="display:none;">
+    <div id="season-end-box">
+      <div id="se-title">ROUND <span id="se-num">1</span> ENDED</div>
+      <div id="se-subtitle">Final Results</div>
+      <table id="se-table">
+        <thead><tr><th>#</th><th>PLAYER</th><th>COINS</th><th>PRIZE</th></tr></thead>
+        <tbody id="se-tbody"></tbody>
+      </table>
+      <div id="se-break">
+        <div id="se-break-label">NEXT SEASON STARTS IN</div>
+        <div id="se-break-timer">60:00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BREAK OVERLAY -->
+  <div id="break-overlay" style="display:none;">
+    <div id="break-box">
+      <div id="break-title">⏸ ROUND BREAK</div>
+      <p>Next season starts in</p>
+      <div id="break-timer">60:00</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
