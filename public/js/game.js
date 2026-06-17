@@ -2,7 +2,7 @@ const socket = io();
 const PRIZES = [10000000,5000000,3000000,2000000,1500000,1000000,750000,500000,300000,200000];
 
 // ── MEMECOIN CA ────────────────────────────────────────────────────────────
-const MEMECOIN_CA = 'coming soon...';
+const MEMECOIN_CA = 'EAw5wtV6EueHvcZJ2xdYoZaRrcfE9AL4RPERykPLpump';
 const caTop  = document.getElementById('ca-top');
 const caAddr = document.getElementById('ca-top-addr');
 if (caAddr) caAddr.textContent = MEMECOIN_CA;
